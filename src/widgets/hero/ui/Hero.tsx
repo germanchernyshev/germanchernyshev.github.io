@@ -19,11 +19,11 @@ export default function Hero() {
           <ProgressiveImage
             src={publicAsset(AUTHOR_PHOTO)}
             alt={t('meta.authorName')}
-            width={160}
-            height={160}
+            width={220}
+            height={220}
             className="hero__photo"
             objectFit="cover"
-            sizes="(max-width: 767px) 120px, 160px"
+            sizes="(max-width: 767px) 160px, 220px"
             priority
           />
           <div className="hero__identity">

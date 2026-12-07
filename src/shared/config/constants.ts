@@ -39,7 +39,7 @@ export const SITE_URL = 'https://germanchernyshev.github.io';
 export const AUTHOR_NAME = 'Герман Чернышёв';
 export const AUTHOR_JOB_TITLE = 'Head of Engineering / Architect';
 export const SITE_NAME = `${AUTHOR_NAME} · ${AUTHOR_JOB_TITLE}`;
-export const AUTHOR_PHOTO = '/img/resume.webp';
+export const AUTHOR_PHOTO = '/img/resume.jpg';
 export const SEO_DESCRIPTION =
   'Head of Engineering / Architect. Architecture · Team Leadership · Full-cycle Engineering. AI-first процессы, харнесс для ИИ-кода. Стратегия, архитектура, команда, качество. Дизайн-система 70–100+ компонентов, 20+ специалистов, ускорение 30–70%, онбординг месяц → неделя. TypeScript, Vue, React, Node.js, PHP, PostgreSQL, Docker.';
 export const SEO_KEYWORDS = [

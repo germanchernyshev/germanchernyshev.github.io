@@ -10,10 +10,13 @@ const DragonFireflies: React.FC<DragonFirefliesProps> = ({ count = 5 }) => {
   const [isEnabled, setIsEnabled] = useState(false)
   const flickerStyles = useMemo(
     () =>
-      Array.from({ length: count }, () => ({
-        '--flicker-duration': `${3.8 + Math.random() * 2.4}s`,
-        '--flicker-delay': `${Math.random() * 3.2}s`,
-      })),
+      Array.from({ length: count }, () => {
+        const duration = 3.8 + Math.random() * 2.4
+        return {
+          '--flicker-duration': `${duration}s`,
+          '--flicker-delay': `${-(Math.random() * duration)}s`,
+        }
+      }),
     [count]
   )
 
@@ -101,7 +104,7 @@ const DragonFireflies: React.FC<DragonFirefliesProps> = ({ count = 5 }) => {
             firefliesRef.current[index] = el
           }}
           key={index}
-          className="firefly shown"
+          className="firefly"
           style={flickerStyles[index] as React.CSSProperties}
         />
       ))}
