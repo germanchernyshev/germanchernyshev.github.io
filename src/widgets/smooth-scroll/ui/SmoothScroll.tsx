@@ -1,9 +1,11 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { ReactLenis } from 'lenis/react'
 import type { LenisOptions } from 'lenis'
 import 'lenis/dist/lenis.css'
+
+const MOBILE_QUERY = '(max-width: 767px)'
 
 function headerOffset(): number {
   if (typeof window === 'undefined') {
@@ -22,6 +24,21 @@ export default function SmoothScroll({
 }: {
   children: React.ReactNode
 }) {
+  const [canUseLenis, setCanUseLenis] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia(MOBILE_QUERY)
+
+    const sync = () => {
+      setCanUseLenis(!media.matches)
+    }
+
+    sync()
+    media.addEventListener('change', sync)
+
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
   const options = useMemo<LenisOptions>(
     () => ({
       autoRaf: true,
@@ -38,6 +55,10 @@ export default function SmoothScroll({
     }),
     []
   )
+
+  if (!canUseLenis) {
+    return <>{children}</>
+  }
 
   return (
     <ReactLenis root options={options}>

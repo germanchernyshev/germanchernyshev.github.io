@@ -14,7 +14,7 @@ const DragonFireflies: React.FC<DragonFirefliesProps> = ({ count = 5 }) => {
         const duration = 3.8 + Math.random() * 2.4
         return {
           '--flicker-duration': `${duration}s`,
-          '--flicker-delay': `${-(Math.random() * duration)}s`,
+          '--flicker-delay': `${-(Math.random() * duration)}s`
         }
       }),
     [count]
@@ -97,7 +97,10 @@ const DragonFireflies: React.FC<DragonFirefliesProps> = ({ count = 5 }) => {
   }
 
   return (
-    <div className="fireflies-container" aria-hidden>
+    <div
+      className="fireflies-container"
+      aria-hidden
+    >
       {Array.from({ length: count }, (_, index) => (
         <div
           ref={el => {
