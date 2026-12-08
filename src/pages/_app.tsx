@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import ErrorBoundary from '@/shared/ui/error-boundary'
-import { KitIconSprite } from '@/shared/ui/kit-icon'
 import SmoothScroll from '@/widgets/smooth-scroll'
 import { i18n, syncClientLocale } from '@/shared/i18n'
 import { AOS_DURATION_MS, FIREFLIES_COUNT } from '@/shared/config'
@@ -73,11 +72,9 @@ export default function App({ Component, pageProps }: AppProps) {
             name="viewport"
             content="width=device-width, initial-scale=1, maximum-scale=5"
           />
-          <link rel="preload" href="/icons-kit/sprite.svg" as="image" type="image/svg+xml" />
         </Head>
         <SmoothScroll>
           <div className={`app ${roboto.className} ${displayFont.variable}`}>
-            <KitIconSprite />
             <PageAtmosphere firefliesCount={FIREFLIES_COUNT} />
             <Component {...pageProps} />
           </div>

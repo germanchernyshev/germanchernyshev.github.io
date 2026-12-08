@@ -1,4 +1,5 @@
 import React from 'react'
+import { publicAsset } from '@/shared/lib'
 
 export type KitIconName =
   | 'bar-chart'
@@ -54,14 +55,15 @@ export default function KitIcon({
   const classes = ['kit-icon', className].filter(Boolean).join(' ')
 
   return (
-    <svg
+    <img
       className={classes}
+      src={publicAsset(`/icons-kit/${name}.svg`)}
       width={size}
       height={size}
+      alt=""
       aria-hidden
-      focusable="false"
-    >
-      <use href={`#kit-${name}`} />
-    </svg>
+      draggable={false}
+      decoding="async"
+    />
   )
 }
